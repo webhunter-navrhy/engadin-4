@@ -239,6 +239,12 @@ function fText(obj, key, label, o = {}) {
   inp.value = obj[key] ?? '';
   return h('label.field', {}, h('span', {}, label), inp, o.hint ? h('small', {}, o.hint) : null);
 }
+function fSelect(obj, key, label, options, o = {}) {
+  if (obj[key] != null && obj[key] !== '' && !options.some(([v]) => String(v) === String(obj[key]))) options = [[obj[key], String(obj[key])], ...options];
+  const sel = h('select', { onchange: (e) => { obj[key] = e.target.value; bump(); o.on?.(); } }, options.map(([v, t]) => h('option', { value: v }, t)));
+  sel.value = String(obj[key] ?? options[0][0]);
+  return h('label.field', {}, h('span', {}, label), sel, o.hint ? h('small', {}, o.hint) : null);
+}
 /** jedna fotka: obj[key] */
 function fImage(obj, key, label, hint = '', o = {}) {
   const prev = h('img.prev', { src: imgSrc(obj[key]), alt: '' });
