@@ -1,0 +1,19 @@
+{% extends "_base.html" %}
+{% from "_casti.html" import stitek, titulni %}
+{% set titulek = "Akční balíčky | Engadin Hotel Železná Ruda" %}
+{% set popis = "Akční balíčky a aktuální nabídky hotelu Engadin v Železné Rudě." %}
+{% block obsah %}
+{{ titulni(data.baliky.nadpis, 'zima-cesta.jpg', 'Zasněžená cesta a smrky u hotelu Engadin') }}
+<section class="sekce">
+  <div class="obal" data-odhal>
+    {% if data.baliky.perex %}<p class="uvodni">{{ data.baliky.perex }}</p>{% endif %}
+    {% if data.baliky.polozky %}
+    <div class="karty">
+      {% for b in data.baliky.polozky %}<article class="kc">{% if b.foto %}{{ img(b.foto, b.nadpis, sizes='(min-width: 900px) 32vw, 100vw') }}{% endif %}<div class="kc-in"><h3>{{ b.nadpis }}</h3>{% if b.cena %}<p class="cena"><b>{{ b.cena }}</b></p>{% endif %}<p>{{ b.text }}</p><a class="odkaz" href="{{ url('poptavka/') }}?pobyt={{ b.nadpis | urlencode }}">Poptat balíček</a></div></article>{% endfor %}
+    </div>
+    {% else %}
+    <p class="perex stred">Nové akční nabídky pro Vás připravujeme. Zatím se podívejte na <a href="{{ url('cenik/') }}">ceník pobytů</a> nebo nám napište.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

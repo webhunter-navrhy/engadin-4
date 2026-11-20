@@ -29,7 +29,7 @@
     <a class="btn btn-mob" href="{{ url('poptavka/') }}">Poptávka</a>
     <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
     <div class="mob-menu">
-      <a href="{{ url('pobyty/') }}">Pro skupiny</a><a href="{{ url('ubytovani/') }}">Ubytování</a><a href="{{ url('cenik/') }}">Ceník – skupinové pobyty</a><a href="{{ url('cenik-individualni/') }}">Ceník – individuální pobyty</a><a href="{{ url('okoli/') }}">Okolí</a><a href="{{ url('silvestr/') }}">Silvestr 2026</a><a href="{{ url('fotogalerie/') }}">Fotogalerie</a><a href="{{ url('poptavka/') }}#kontakt-info">Kontakt</a>
+      <a href="{{ url('pobyty/') }}">Pro skupiny</a><a href="{{ url('ubytovani/') }}">Ubytování</a><a href="{{ url('cenik/') }}">Ceník – skupinové pobyty</a><a href="{{ url('cenik-individualni/') }}">Ceník – individuální pobyty</a><a href="{{ url('okoli/') }}">Okolí</a><a href="{{ url('silvestr/') }}">Silvestr 2026</a>{% if data.baliky.polozky %}<a href="{{ url('akcni-baliky/') }}">Akční balíčky</a>{% endif %}<a href="{{ url('fotogalerie/') }}">Fotogalerie</a><a href="{{ url('poptavka/') }}#kontakt-info">Kontakt</a>
       <a class="btn" href="{{ url('poptavka/') }}">Poptat pobyt pro skupinu</a>
     </div>
   </div>

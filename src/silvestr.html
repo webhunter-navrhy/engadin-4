@@ -3,7 +3,7 @@
 {% set titulek = "Silvestr 2026 na Šumavě – Engadin Hotel Železná Ruda" %}
 {% set popis = "Silvestr na Engadinu 26. 12. 2026 – 3. 1. 2027: 1 350 Kč za osobu a noc s polopenzí, lyžování od hotelu, jídelna s krbem." %}
 {% block obsah %}
-{{ titulni('Silvestr na Engadinu', 'noc.jpg', 'Hotel Engadin v zimní noci pod hvězdami', '60% 50%') }}
+{{ titulni('Silvestr na Engadinu', data.texty.silvestr.foto or 'noc.jpg', data.texty.silvestr.foto_alt or 'Hotel Engadin v zimní noci pod hvězdami', '60% 50%') }}
 <section class="sekce">
   <div class="obal">
     {{ stitek(data.texty.silvestr.stitek) }}

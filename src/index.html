@@ -110,11 +110,26 @@
     <div class="karty">
       {% set k = data.texty.domu_ceny.karty[0] %}<article class="kc">{{ img('jidelna-nova.jpg', 'Jídelna hotelu Engadin', sizes='(min-width: 900px) 32vw, 100vw') }}<div class="kc-in"><small>{{ k.stitek }}</small><h3>{{ k.nadpis }}</h3><p class="cena"><b>{{ k.cena }}</b> {{ k.cena_popis }}</p><p>{{ k.text }}</p><a class="odkaz" href="{{ url('poptavka/') }}">Poptat pobyt</a></div></article>
       {% set k = data.texty.domu_ceny.karty[1] %}<article class="kc">{{ img('zima-sjezdovka.jpg', 'Sjezdovka u hotelu', sizes='(min-width: 900px) 32vw, 100vw') }}<div class="kc-in"><small>{{ k.stitek }}</small><h3>{{ k.nadpis }}</h3><p class="cena"><b>{{ k.cena }}</b> {{ k.cena_popis }}</p><p>{{ k.text }}</p><a class="odkaz" href="{{ url('poptavka/') }}">Poptat pobyt</a></div></article>
-      {% set k = data.texty.domu_ceny.karty[2] %}<article class="kc" id="silvestr">{{ img('noc.jpg', 'Hotel Engadin v zimní noci', sizes='(min-width: 900px) 32vw, 100vw') }}<div class="kc-in"><small>{{ k.stitek }}</small><h3>{{ k.nadpis }}</h3><p class="cena"><b>{{ k.cena }}</b> {{ k.cena_popis }}</p><p>{{ k.text }}</p><a class="odkaz" href="{{ url('silvestr/') }}">Silvestrovský pobyt</a></div></article>
+      {% set k = data.texty.domu_ceny.karty[2] %}<article class="kc" id="silvestr">{{ img(k.foto or 'noc.jpg', k.foto_alt or 'Silvestr u hotelu Engadin', sizes='(min-width: 900px) 32vw, 100vw') }}<div class="kc-in"><small>{{ k.stitek }}</small><h3>{{ k.nadpis }}</h3><p class="cena"><b>{{ k.cena }}</b> {{ k.cena_popis }}</p><p>{{ k.text }}</p><a class="odkaz" href="{{ url('silvestr/') }}">Silvestrovský pobyt</a></div></article>
     </div>
     <p class="pozn">{{ data.texty.domu_ceny.poznamka }}</p>
   </div>
 </section>
+
+{% set bal = data.baliky.polozky | selectattr('na_uvodu') | list %}
+{% if bal %}
+<section class="sekce" id="akcni-baliky">
+  <div class="obal" data-odhal>
+    {{ stitek('Akce') }}
+    <h2 class="h2 stred">{{ data.baliky.nadpis }}</h2>
+    {% if data.baliky.perex %}<p class="perex stred">{{ data.baliky.perex }}</p>{% endif %}
+    <div class="karty">
+      {% for b in bal %}<article class="kc">{% if b.foto %}{{ img(b.foto, b.nadpis, sizes='(min-width: 900px) 32vw, 100vw') }}{% endif %}<div class="kc-in"><h3>{{ b.nadpis }}</h3>{% if b.cena %}<p class="cena"><b>{{ b.cena }}</b></p>{% endif %}<p>{{ b.text }}</p><a class="odkaz" href="{{ url('poptavka/') }}?pobyt={{ b.nadpis | urlencode }}">Poptat balíček</a></div></article>{% endfor %}
+    </div>
+    <p class="stred" style="margin-top:28px"><a class="btn btn-ram" href="{{ url('akcni-baliky/') }}">Všechny akční balíčky</a></p>
+  </div>
+</section>
+{% endif %}
 
 <section class="sekce tmava" id="okoli">
   {{ img('hvezdy-2.jpg', '', sizes='100vw') }}

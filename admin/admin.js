@@ -5,8 +5,8 @@ const CFG = {
   id: 'engadin', site: '../',
   api: /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.search.includes('local') ? 'http://localhost:8787' : 'https://webhunter-admin.webhunter.workers.dev',
 };
-const FILES = { texty: '_data/texty.json', cenik: '_data/cenik.json', galerie: '_data/galerie.json', site: '_data/site.json', popup: '_data/popup.json' };
-const LABEL = { texty: 'Texty', cenik: 'Ceník', galerie: 'Fotogalerie', site: 'Kontakty', popup: 'Pop-up okno' };
+const FILES = { texty: '_data/texty.json', cenik: '_data/cenik.json', galerie: '_data/galerie.json', site: '_data/site.json', popup: '_data/popup.json', baliky: '_data/baliky.json' };
+const LABEL = { texty: 'Texty', cenik: 'Ceník', galerie: 'Fotogalerie', site: 'Kontakty', popup: 'Pop-up okno', baliky: 'Akční balíčky' };
 const SK = 'engadin_admin';
 const S = { sess: null, user: '', D: {}, snap: {}, pending: {}, preview: {}, saving: false, lib: null, forms: null };
 /* ---------------------------------------------------------------- ikony */
@@ -142,6 +142,7 @@ window.addEventListener('beforeunload', (e) => { if (dirtyKeys().length) { e.pre
 function validate() {
   const T = S.D.texty;
   if (!String(T.hero.nadpis || '').trim()) return 'Hlavní nadpis na úvodní stránce nesmí být prázdný.';
+  for (const b of S.D.baliky.polozky || []) if (!String(b.nadpis || '').trim()) return 'Akční balíček musí mít nadpis.';
   for (const g of S.D.galerie) if (!g.foto) return 'Ve fotogalerii je položka bez fotky.';
   const k = S.D.site.kontakt || {};
   if (k.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(k.email)) return 'E-mail v Kontaktech nevypadá správně.';
@@ -310,7 +311,7 @@ function fStrList(arr, label, o = {}) {
 const NAV = [
   ['', 'Přehled', 'home'], ['poptavky', 'Poptávky', 'inbox'], ['-'],
   ['uvod', 'Úvodní stránka', 'text', 'texty'], ['cenik', 'Ceník skupin', 'bolt', 'cenik'], ['individualni', 'Ceník individuální', 'users', 'cenik'],
-  ['silvestr', 'Silvestr', 'info', 'texty'], ['galerie', 'Fotogalerie', 'image', 'galerie'],
+  ['silvestr', 'Silvestr', 'info', 'texty'], ['baliky', 'Akční balíčky', 'bolt', 'baliky'], ['galerie', 'Fotogalerie', 'image', 'galerie'],
   ['popup', 'Pop-up okno', 'info', 'popup'], ['kontakty', 'Kontakty', 'phone', 'site'], ['-'],
   ['navod', 'Návod', 'help'], ['nastaveni', 'Heslo a odhlášení', 'gear'],
 ];
@@ -355,7 +356,7 @@ function vPopup() {
 function vDash() {
   const newBox = h('div');
   const tiles = [['poptavky', 'Poptávky', 'inbox', 'Poptávky odeslané z webu'], ['uvod', 'Úvodní stránka', 'text', 'Nadpis, text, ceny pro skupiny'], ['cenik', 'Ceník skupin', 'bolt', 'Školy, výcviky, soustředění, domovy'], ['individualni', 'Ceník individuální', 'users', 'Ceny, slevy, storno'],
-    ['silvestr', 'Silvestr', 'info', 'Nabídka silvestrovského pobytu'], ['galerie', 'Fotogalerie', 'image', 'Fotky hotelu'], ['popup', 'Pop-up okno', 'info', 'Okno s nabídkou na úvodu'], ['kontakty', 'Kontakty', 'phone', 'Telefon, e-mail, adresa']]
+    ['silvestr', 'Silvestr', 'info', 'Nabídka silvestrovského pobytu'], ['baliky', 'Akční balíčky', 'bolt', 'Akční nabídky s fotkou a cenou'], ['galerie', 'Fotogalerie', 'image', 'Fotky hotelu'], ['popup', 'Pop-up okno', 'info', 'Okno s nabídkou na úvodu'], ['kontakty', 'Kontakty', 'phone', 'Telefon, e-mail, adresa']]
     .map(([id, label, ic, sub]) => h('a.tile', { href: '#/' + id }, h('span', { html: IC[ic] }), h('b', {}, label), h('small', {}, sub)));
   view('Dobrý den 👋', 'Tady upravujete texty, ceníky, fotogalerii a kontakty webu. Změny uložíte tlačítkem „Uložit změny“ dole, na webu se objeví zhruba za minutu.',
     newBox, h('div.tiles', {}, tiles),
@@ -372,7 +373,7 @@ function vUvod() {
       fStrList(H.pata, 'Krátké údaje pod textem', { add: 'Přidat údaj', ph: 'např. 140 lůžek' })),
     card('Hotel pro skupiny', null, fText(SK_, 'nadpis', 'Nadpis'), fText(SK_, 'text', 'Text', { multi: true, rows: 5 })),
     card('Ceny pro skupiny', 'Tři karty s cenami na úvodní stránce.', fText(D, 'nadpis', 'Nadpis'), fText(D, 'perex', 'Úvodní věta', { multi: true, rows: 2 }),
-      ...D.karty.map((k, i) => h('div.sub', {}, H3('Karta ' + (i + 1)), row2(fText(k, 'stitek', 'Štítek'), fText(k, 'nadpis', 'Nadpis')), row2(fText(k, 'cena', 'Cena'), fText(k, 'cena_popis', 'Popis ceny')), fText(k, 'text', 'Text', { multi: true, rows: 3 }))),
+      ...D.karty.map((k, i) => h('div.sub', {}, H3('Karta ' + (i + 1)), row2(fText(k, 'stitek', 'Štítek'), fText(k, 'nadpis', 'Nadpis')), row2(fText(k, 'cena', 'Cena'), fText(k, 'cena_popis', 'Popis ceny')), ...(i === 2 ? [fImage(k, 'foto', 'Fotka karty', 'silvestr', { hint: 'Fotka na kartě Silvestr na úvodní stránce.' }), fText(k, 'foto_alt', 'Popis fotky')] : []), fText(k, 'text', 'Text', { multi: true, rows: 3 }))),
       fText(D, 'poznamka', 'Poznámka pod kartami', { multi: true, rows: 2 })),
     card('Check-in a check-out', null, h('div', {}, fText(T, 'checkin', 'Text', { multi: true, rows: 2 }))));
 }
@@ -398,8 +399,26 @@ function vIndiv() {
 function vSilvestr() {
   const V = S.D.texty.silvestr;
   view('Silvestr', 'Stránka se silvestrovským pobytem.',
+    card('Úvodní fotka', 'Velká fotka nahoře na stránce Silvestr.', fImage(V, 'foto', 'Fotka', 'silvestr'), fText(V, 'foto_alt', 'Popis fotky (pro Google a nevidomé)')),
     card('Úvod', null, fText(V, 'stitek', 'Termín nad nadpisem'), fText(V, 'nadpis', 'Nadpis'), fText(V, 'uvod', 'Úvodní věta', { multi: true, rows: 2 }), fStrList(V.odstavce, 'Odstavce', { multi: true, rows: 4, add: 'Přidat odstavec' }), fStrList(V.body, 'Odrážky', { add: 'Přidat odrážku' })),
     card('Cena', null, row2(fText(V, 'cena_nadpis', 'Cena (velký nadpis)'), fText(V, 'cena_popis', 'Popis ceny')), fTable({ sloupce: ['Položka', 'Cena'].slice(0, (V.cena_radky[0] || []).length || 2), radky: V.cena_radky }, 'Další ceny'), fText(V, 'cena_text', 'Text pod cenami', { multi: true, rows: 3 })));
+}
+
+function vBaliky() {
+  const B = S.D.baliky;
+  B.polozky = B.polozky || [];
+  view('Akční balíčky', 'Akční nabídky hotelu. Každý balíček můžete přidat, upravit, smazat a rozhodnout, jestli se ukáže i na úvodní stránce. Všechny se vždy zobrazí na stránce Akční balíčky (odkaz v menu se objeví, jakmile přidáte první).',
+    card('Nadpis stránky', null, fText(B, 'nadpis', 'Nadpis'), fText(B, 'perex', 'Úvodní věta', { multi: true, rows: 2 })),
+    card('Balíčky', null, fList(B.polozky, {
+      title: (b) => b.nadpis, sub: (b) => [b.cena, b.na_uvodu ? 'na úvodní stránce' : ''].filter(Boolean).join(' · '), thumb: (b) => b.foto,
+      empty: 'Zatím tu není žádný balíček. Přidejte první tlačítkem níže.', addLabel: 'Přidat balíček',
+      make: () => ({ nadpis: 'Nový balíček', foto: '', text: '', cena: '', na_uvodu: true }),
+      body: (b, box, refresh) => {
+        const chk = h('input', { type: 'checkbox', onchange: (e) => { b.na_uvodu = e.target.checked; bump(); refresh(); } }); chk.checked = !!b.na_uvodu;
+        box.append(fText(b, 'nadpis', 'Nadpis', { on: refresh }), fImage(b, 'foto', 'Fotka', 'balicek', { removable: true, on: refresh }), fText(b, 'text', 'Text', { multi: true, rows: 4 }), fText(b, 'cena', 'Cena', { ph: 'např. 3 990 Kč za pobyt', on: refresh }),
+          h('label.field', {}, h('span', {}, 'Zobrazit i na úvodní stránce'), h('span', {}, chk)));
+      },
+    })));
 }
 
 function vGalerie() {
@@ -531,7 +550,7 @@ function updateSavebar() {
   bar.querySelectorAll('button').forEach((b) => { b.disabled = S.saving; });
   document.querySelectorAll('.nav a[data-key]').forEach((a) => { a.querySelector('.dot')?.remove(); if (keys.includes(a.dataset.key)) a.append(h('i.dot')); });
 }
-const VIEWS = { '': vDash, poptavky: vPoptavky, uvod: vUvod, cenik: vCenik, individualni: vIndiv, silvestr: vSilvestr, galerie: vGalerie, popup: vPopup, kontakty: vKontakty, navod: vNavod, nastaveni: vSettings };
+const VIEWS = { '': vDash, poptavky: vPoptavky, uvod: vUvod, cenik: vCenik, individualni: vIndiv, silvestr: vSilvestr, baliky: vBaliky, galerie: vGalerie, popup: vPopup, kontakty: vKontakty, navod: vNavod, nastaveni: vSettings };
 function route() {
   const [id, arg] = location.hash.replace(/^#\/?/, '').split('/');
   (VIEWS[id] || vDash)(arg);

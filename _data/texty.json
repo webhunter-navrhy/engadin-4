@@ -36,7 +36,9 @@
     "nadpis": "Silvestr na Engadinu",
     "cena": "1 350 Kč",
     "cena_popis": "s polopenzí",
-    "text": "Oslava konce roku na horách, lyžování od hotelu a večer u krbu. Silvestrovský večer 900 Kč, min. 3 noci."
+    "text": "Oslava konce roku na horách, lyžování od hotelu a večer u krbu. Silvestrovský večer 900 Kč, min. 3 noci.",
+    "foto": "img/uploads/2026-11/silvestr-2026.webp",
+    "foto_alt": "Silvestrovský ohňostroj nad sjezdovkou u hotelu Engadin"
    }
   ],
   "poznamka": "Děti do 2,99 let zdarma bez nároku na lůžko · děti do 9 let sleva 40 % · do 15 let sleva 20 % z ubytování i stravování"
@@ -73,6 +75,8 @@
     "900 Kč"
    ]
   ],
-  "cena_text": "Zvýhodněné ceny platí při pobytu alespoň na 3 noci. Počet pokojů za zvýhodněnou cenu je omezen, proto doporučujeme rezervaci co nejdříve. Finální cenu Vám vypočítáme podle počtu osob, věku dětí a délky pobytu."
+  "cena_text": "Zvýhodněné ceny platí při pobytu alespoň na 3 noci. Počet pokojů za zvýhodněnou cenu je omezen, proto doporučujeme rezervaci co nejdříve. Finální cenu Vám vypočítáme podle počtu osob, věku dětí a délky pobytu.",
+  "foto": "img/uploads/2026-11/silvestr-2026.webp",
+  "foto_alt": "Silvestrovský ohňostroj nad sjezdovkou u hotelu Engadin, dvě skleničky šampaňského"
  }
 }
