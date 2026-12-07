@@ -232,6 +232,13 @@
    ],
    "text": "Storno se počítá z celkové ceny pobytu. Rezervace je potvrzena po úhradě zálohové faktury. U slevových poukazů a pobytových balíčků není možné rezervovaný termín zrušit, storno je vždy 100 %."
   },
-  "checkin": "Check-in od 14 hodin, check-out do 10 hodin. Na příjezdu se můžeme domluvit individuálně."
+  "checkin": "Check-in od 14 hodin, check-out do 10 hodin. Na příjezdu se můžeme domluvit individuálně.",
+  "priplatky": [
+   "Dětská postýlka: 200 Kč za pobyt",
+   "Domácí mazlíček: 100 Kč za noc",
+   "Parkování pro ubytované: zdarma",
+   "Příplatek za pobyt na jednu noc: 25 %",
+   "Příplatek za jednolůžko: 350 Kč za den"
+  ]
  }
 }

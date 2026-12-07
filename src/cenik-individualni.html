@@ -12,6 +12,13 @@
       <h2 class="h2 stred">Individuální hosté a firmy</h2>
       {{ tabulka(data.cenik.individualni.ceny.sloupce, data.cenik.individualni.ceny.radky) }}
     </div>
+    <div data-odhal id="priplatky" style="margin-top:80px">
+      {{ stitek('Příplatky') }}
+      <h2 class="h2 stred">Příplatky a služby</h2>
+      <ul class="vybaveni dva">
+        {% for x in data.cenik.individualni.priplatky %}<li>{{ x }}</li>{% endfor %}
+      </ul>
+    </div>
     <div data-odhal id="slevy" style="margin-top:80px">
       {{ stitek('Slevy') }}
       <h2 class="h2 stred">Slevy</h2>

@@ -1,11 +1,9 @@
 {
-  "url": "http://localhost:8771/engadin-4/",
+  "url": "https://engadinhotel.cz/",
   "ok": true,
   "chyby": [],
   "varovani": [
-    "Největší obrázek (PC) 446 kB > 400 kB: http://localhost:8771/engadin-4/img/zima-svah-2-1920.webp",
-    "Web má noindex (u ostrého webu pravděpodobně chyba)",
-    "Dotykové cíle <40 px na mobilu: 18× (např. a.znak \"ENGADINHotel · Želez\" 202×38; a.odkaz \"Ceník pro skupiny\" 130×18; a.odkaz \"Ubytování a vybavení\" 154×18; a.odkaz \"Poptat pobyt\" 113×16)"
+    "Dotykové cíle <40 px na mobilu: 22× (např. a.odkaz \"Ceník pro skupiny\" 130×32; a.odkaz \"Ubytování a vybavení\" 154×32; a.odkaz \"Co je kolem hotelu\" 136×32; a.odkaz \"Poptat ubytování\" 125×32)"
   ],
   "metriky": {
     "sirky": {
@@ -34,34 +32,38 @@
         "pocet_pretekajicich": 0
       }
     },
-    "preneseno_PC_MB": 1.95,
+    "preneseno_PC_MB": 1.94,
     "nejvetsi_obrazek_PC": {
-      "kB": 446,
-      "url": "http://localhost:8771/engadin-4/img/zima-svah-2-1920.webp"
+      "kB": 379,
+      "url": "https://engadinhotel.cz/img/zima-hotel-1920.webp"
     },
-    "snimku_PC": 10,
-    "preneseno_mobil_MB": 2.06,
+    "snimku_PC": 9,
+    "preneseno_mobil_MB": 2.05,
     "nejvetsi_obrazek_mobil": {
-      "kB": 302,
-      "url": "http://localhost:8771/engadin-4/img/jidelna-okna-1200.webp"
+      "kB": 282,
+      "url": "https://engadinhotel.cz/img/zima-sjezdovka-1280.webp"
     },
-    "snimku_mobil": 14,
+    "snimku_mobil": 15,
     "seo": {
       "title": "Engadin Hotel – školy v přírodě a lyžařské výcviky v Železné Rudě",
-      "description": "Hotel Engadin v Železné Rudě stojí na kraji sjezdovky Belvedere, stranou silnice. Školy v přírodě, l",
+      "description": "Hotel Engadin v Železné Rudě stojí na kraji sjezdovky Belveder, stranou silnice. Školy v přírodě, ly",
       "lang": "cs",
       "h1": 1,
       "jsonld": [
         true
       ],
-      "robots": "noindex, nofollow",
-      "og_image": "https://webhunter-navrhy.github.io/engadin-4/og.jpg",
+      "robots": null,
+      "og_image": "https://engadinhotel.cz/og.jpg",
       "bez_v": [],
       "canonical": false,
       "viewport": true
     },
-    "maly_dotykovy_cil": 18,
+    "maly_dotykovy_cil": 22,
     "font_nadpis": "Playfair Display",
-    "font_text": "Montserrat"
+    "font_text": "Montserrat",
+    "podstranky": {
+      "stranek": 15,
+      "obrazku": 76
+    }
   }
 }

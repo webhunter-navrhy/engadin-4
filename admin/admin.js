@@ -438,6 +438,7 @@ function vIndiv() {
     card('Úvod', null, fText(I_, 'uvod', 'Text nad ceníkem', { multi: true, rows: 3 })),
     card('Ceny', null, fTable(I_.ceny)),
     card('Slevy', null, fStrList(I_.slevy, 'Slevy', { multi: true, rows: 2, add: 'Přidat slevu' }), fText(I_, 'slevy_poznamka', 'Poznámka ke slevám', { multi: true, rows: 2 })),
+    card('Příplatky a služby', null, fStrList(I_.priplatky || (I_.priplatky = []), 'Příplatky a služby', { multi: false, add: 'Přidat položku' })),
     card('Storno podmínky', null, fTable(I_.storno), fText(I_.storno, 'text', 'Text pod tabulkou', { multi: true, rows: 3 })),
     card('Check-in', null, fText(I_, 'checkin', 'Text', { multi: true, rows: 2 })));
 }
