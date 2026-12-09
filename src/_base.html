@@ -18,7 +18,7 @@
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
 gtag('js',new Date());gtag('config','{{ site.ga4 }}');
-try{if(localStorage.getItem('engadin-cookies')==='ano')gtag('consent','update',{analytics_storage:'granted'});}catch(e){}
+try{if(localStorage.getItem('engadin-cookies')==='ano')gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}catch(e){}
 </script>
 {% endif %}
 {% block head %}{% endblock %}
@@ -100,7 +100,7 @@ try{if(localStorage.getItem('engadin-cookies')==='ano')gtag('consent','update',{
 try{v=localStorage.getItem(K)}catch(e){}if(!v)l.hidden=false;
 l.addEventListener('click',function(e){var b=e.target.closest('[data-cookies]');if(!b)return;var val=b.getAttribute('data-cookies');
 try{localStorage.setItem(K,val)}catch(e){}l.hidden=true;
-if(val==='ano'&&window.gtag)gtag('consent','update',{analytics_storage:'granted'});});})();
+if(val==='ano'&&window.gtag)gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});});})();
 </script>
 {% endif %}
 <script src="{{ asset('js/main.js') }}" defer></script>
