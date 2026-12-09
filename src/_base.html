@@ -12,6 +12,15 @@
 {% if og_url %}<meta property="og:image" content="{{ og_url }}">{% endif %}
 <link rel="stylesheet" href="{{ asset('css/fonty.css') }}">
 <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+{% if site.ga4 and not site.navrh and not noindex %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga4 }}"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+gtag('js',new Date());gtag('config','{{ site.ga4 }}');
+try{if(localStorage.getItem('engadin-cookies')==='ano')gtag('consent','update',{analytics_storage:'granted'});}catch(e){}
+</script>
+{% endif %}
 {% block head %}{% endblock %}
 {% if jsonld %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endif %}
 </head>
@@ -77,6 +86,22 @@
     {% if P.odkaz %}<p><a class="btn" href="{{ P.odkaz if P.odkaz.startswith(('http','mailto:','/')) else url(P.odkaz) }}"{% if P.odkaz.startswith('http') %} target="_blank" rel="noopener"{% endif %}>{{ P.tlacitko or 'Zobrazit nabídku' }}</a></p>{% endif %}
   </div>
 </div>
+{% endif %}
+{% if site.ga4 and not site.navrh and not noindex %}
+<div class="cookie-lista" id="cookie-lista" role="dialog" aria-label="Souhlas s cookies" hidden>
+  <p>Na webu používáme cookies k anonymnímu měření návštěvnosti, které nám pomáhá web vylepšovat. Můžete je přijmout, nebo odmítnout.</p>
+  <div class="cookie-btn">
+    <button type="button" class="btn" data-cookies="ano">Přijmout</button>
+    <button type="button" class="btn btn-ram" data-cookies="ne">Odmítnout</button>
+  </div>
+</div>
+<script>
+(function(){var l=document.getElementById('cookie-lista');if(!l)return;var K='engadin-cookies',v=null;
+try{v=localStorage.getItem(K)}catch(e){}if(!v)l.hidden=false;
+l.addEventListener('click',function(e){var b=e.target.closest('[data-cookies]');if(!b)return;var val=b.getAttribute('data-cookies');
+try{localStorage.setItem(K,val)}catch(e){}l.hidden=true;
+if(val==='ano'&&window.gtag)gtag('consent','update',{analytics_storage:'granted'});});})();
+</script>
 {% endif %}
 <script src="{{ asset('js/main.js') }}" defer></script>
 </body>

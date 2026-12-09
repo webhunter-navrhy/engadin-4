@@ -309,3 +309,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;color:var(--tma);margin:0}
 .hl .rozbal-m a.pod{padding-left:34px;font-size:11.5px;text-transform:none;letter-spacing:.02em}
 .hl .rozbal-m a:hover{color:var(--akcent);background:rgba(0,0,0,.04)}
 .rozbal-t::after{content:" ▾";font-size:.8em}
+
+/* Cookie souhlas */
+.cookie-lista{position:fixed;left:clamp(16px,4vw,40px);right:clamp(16px,4vw,40px);bottom:clamp(16px,4vw,28px);z-index:200;background:var(--tma);color:#fff;padding:18px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between;box-shadow:0 12px 40px rgba(0,0,0,.28);max-width:760px;margin-inline:auto;border-radius:2px}
+.cookie-lista[hidden]{display:none}
+.cookie-lista p{margin:0;flex:1 1 300px;font-size:13.5px;line-height:1.55;color:#f3ede1}
+.cookie-btn{display:flex;gap:10px;flex-shrink:0}
+.cookie-lista .btn{min-height:40px;padding:0 20px}
+.cookie-lista .btn-ram{color:#fff;border-color:rgba(255,255,255,.5)}
+.cookie-lista .btn-ram:hover{background:#fff;color:var(--tma);border-color:#fff}
